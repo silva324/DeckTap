@@ -904,9 +904,9 @@ body {
 	if v.Mode == "lan" {
 		b.WriteString("Local Wi-Fi Mode · Direct IP: " + html.EscapeString(v.LANIP) + " · Zero Internet Required")
 	} else if v.PublicHost != "" {
-		b.WriteString("Web App: decktap.volaro.ai · Host: " + html.EscapeString(v.PublicHost))
+		b.WriteString("Web App: decktap-app.volaro.ai · Host: " + html.EscapeString(v.PublicHost))
 	} else {
-		b.WriteString("Web App: decktap.volaro.ai")
+		b.WriteString("Web App: decktap-app.volaro.ai")
 	}
 	b.WriteString(`</div>
   <div class="footer-links">
@@ -1008,7 +1008,7 @@ async function refreshStatus() {
       } else if (data.publicHost) {
         tInfo.textContent = "Tunnel: " + data.publicHost;
       } else {
-        tInfo.textContent = "Web App: decktap.volaro.ai";
+        tInfo.textContent = "Web App: decktap-app.volaro.ai";
       }
     }
 

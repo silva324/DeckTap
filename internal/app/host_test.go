@@ -185,7 +185,7 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	h := newTestHost(t, ModeTunnel)
 	waitFor(t, "tunnel online", func() bool { return h.Snapshot().TunnelState == TunnelOnline })
 	url := h.PairingURL()
-	if !strings.HasPrefix(url, "https://decktap.volaro.ai/#") || !strings.Contains(url, "@fake-") || !strings.Contains(url, ".trycloudflare.com") {
+	if !strings.HasPrefix(url, "https://decktap-app.volaro.ai/#") || !strings.Contains(url, "@fake-") || !strings.Contains(url, ".trycloudflare.com") {
 		t.Fatalf("pairing url %q", url)
 	}
 	directURL := h.DirectURL()
@@ -198,10 +198,10 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	if !h.allowedOrigin(public) {
 		t.Fatalf("expected public origin %q to be allowed", public)
 	}
-	if !h.allowedOrigin("https://decktap.volaro.ai") {
-		t.Fatal("expected canonical PWA origin https://decktap.volaro.ai to be allowed")
+	if !h.allowedOrigin("https://decktap-app.volaro.ai") {
+		t.Fatal("expected canonical PWA origin https://decktap-app.volaro.ai to be allowed")
 	}
-	if !h.allowedOrigin("https://decktap.volaro.ai/") {
+	if !h.allowedOrigin("https://decktap-app.volaro.ai/") {
 		t.Fatal("expected canonical PWA origin with trailing slash to be allowed")
 	}
 	if !h.allowedOrigin("null") {
@@ -215,7 +215,7 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	}
 
 	// cloudflared forwards to 127.0.0.1, the browser Origin is the canonical PWA
-	p := pair(t, h, "https://decktap.volaro.ai")
+	p := pair(t, h, "https://decktap-app.volaro.ai")
 	p.send(t, map[string]any{"action": "PING"})
 	p.recvType(t, "PONG")
 

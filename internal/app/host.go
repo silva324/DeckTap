@@ -31,7 +31,7 @@ const (
 )
 
 // DefaultPWAURL is the canonical PWA origin hosted on GitHub Pages.
-const DefaultPWAURL = "https://decktap.volaro.ai/"
+const DefaultPWAURL = "https://decktap-app.volaro.ai/"
 
 type Config struct {
 	Mode         Mode
@@ -169,7 +169,7 @@ func (h *Host) allowedOrigin(origin string) bool {
 		return true
 	}
 	// Allow canonical GitHub Pages PWA origin
-	if cleanOrigin == "https://decktap.volaro.ai" {
+	if cleanOrigin == "https://decktap-app.volaro.ai" {
 		return true
 	}
 	// Allow custom PWAURL origin if configured

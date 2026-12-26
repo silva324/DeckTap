@@ -29,7 +29,7 @@ Get presenting in less than 30 seconds:
 ```
 
 1. **Launch DeckTap on your computer:** Open `DeckTap.app` on macOS or `DeckTap.exe` on Windows. The in-app desktop window displays a pairing QR code and a 4-digit visual PIN.
-2. **Pair with your phone:** Scan the QR code using your phone camera, or open the web app ([decktap.volaro.ai](https://decktap.volaro.ai)) and tap **Scan QR** with the built-in scanner.
+2. **Pair with your phone:** Scan the QR code using your phone camera, or open the web app ([decktap-app.volaro.ai](https://decktap-app.volaro.ai)) and tap **Scan QR** with the built-in scanner.
 3. **Enter the 4-digit PIN:** Type the PIN shown on your computer screen to authorize your encrypted session.
 4. **Present with confidence:** Advance slides with taps or swipes, read speaker notes with color-coded stage direction badges, zoom text with pinch gestures, and point with the laser or spotlight!
 
