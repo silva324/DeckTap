@@ -5,7 +5,7 @@
 #ifndef MyAppVersion
   #define MyAppVersion "0.0.1"
 #endif
-#define MyAppPublisher "Miguel Silva and contributors"
+#define MyAppPublisher "Volaro"
 #define MyAppURL "https://github.com/silva324/DeckTap"
 #define MyAppExeName "DeckTap.exe"
 
