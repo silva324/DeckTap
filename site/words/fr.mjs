@@ -16,7 +16,7 @@ export default {
     title: 'Faites un court exposé', text: 'Tout est fictif. Changez de diapositive depuis le téléphone, faites glisser pour pointer, noircissez l’écran.',
     room: 'Ce que voit la salle', phone: 'Votre téléphone',
     prev: 'Retour', next: 'Suivant', laser: 'Laser', spot: 'Projecteur', black: 'Écran noir', again: 'Recommencer',
-    pad: 'Glissez ici pour pointer', padKeys: 'Utilisez les flèches du clavier pour déplacer le pointeur.', macOnly: 'Le laser et le projecteur ne s’affichent à l’écran qu’avec un Mac.',
+    pad: 'Glissez ici pour pointer', padKeys: 'Utilisez les flèches du clavier pour déplacer le pointeur.', macOnly: 'En présentation réelle, le laser et le projecteur demandent un Mac.',
     slideOf: 'Diapositive {n} sur {total}', blacked: 'L’écran est noir',
   },
   talk: [
@@ -34,12 +34,12 @@ export default {
     note: 'Vous pouvez aussi passer par le réseau local, sans tunnel. Ne le faites que sur un réseau de confiance : la page elle-même n’y est pas protégée.' },
   get: { title: 'Obtenir DeckTap', none: 'Pas encore de téléchargement ici.', noneText: 'Il apparaîtra sur cette page quand il y en aura un à vous proposer.', text: 'Gratuit. À installer sur l’ordinateur qui projette.', mac: 'Télécharger pour Mac', windows: 'Télécharger pour Windows', macNote: 'La première fois, votre Mac vous avertira, car l’application n’est pas signée avec un certificat Apple. Ouvrez Réglages Système, puis Confidentialité et sécurité, et choisissez Ouvrir quand même.', source: 'Voir le code' },
   honest: { needTitle: 'Ce qu’il vous faut', need: ['Un Mac ou un PC Windows avec Microsoft PowerPoint', 'Un téléphone avec appareil photo et navigateur', 'Internet sur les deux pour la connexion habituelle'],
-    notTitle: 'Ce qu’il ne fait pas', not: ['Il ne pilote ni Keynote ni Google Slides', 'Le laser et le projecteur ne s’affichent pas sous Windows', 'Il ne fait pas défiler les diapositives sous Linux'] },
+    notTitle: 'Ce qu’il ne fait pas', not: ['Il ne pilote ni Keynote ni Google Slides', 'Pas de laser ni de projecteur avec un ordinateur Windows', 'Il ne fait pas défiler les diapositives sous Linux'] },
   footer: { line: 'Votre téléphone en télécommande de présentation.', by: 'Un projet Volaro' },
   use: { title: 'Comment utiliser DeckTap', intro: 'De l’ouverture de la présentation à la dernière diapositive.',
     parts: [
       ['first', 'Appairer le téléphone', [['Ouvrez votre présentation', 'Elle doit être ouverte dans PowerPoint sur l’ordinateur.'], ['Ouvrez DeckTap', 'Une fenêtre affiche un code QR et un code PIN. Sur Mac, autorisez le contrôle de PowerPoint.'], ['Scannez et tapez le code', 'Pendant ce temps, gardez la fenêtre hors du projecteur.']]],
-      ['talk', 'Pendant l’exposé', [['Avancer', 'Touchez Suivant ou Retour, ou balayez. Le menu permet de sauter à une diapositive.'], ['Lire', 'Pincez les notes pour changer la taille du texte.'], ['Pointer', 'Choisissez Laser ou Spot et faites glisser. Visible au projecteur avec un Mac.'], ['Faire une pause', 'L’écran noir est dans le menu.'], ['Suivre le temps', 'Le chronomètre est en haut. Touchez-le pour repartir de zéro.']]],
+      ['talk', 'Pendant l’exposé', [['Avancer', 'Touchez Suivant ou Retour, ou balayez. Le menu permet de sauter à une diapositive.'], ['Lire', 'Pincez les notes pour changer la taille du texte.'], ['Pointer', 'Avec un Mac, choisissez Laser ou Spot et faites glisser.'], ['Faire une pause', 'L’écran noir est dans le menu.'], ['Suivre le temps', 'Le chronomètre est en haut. Touchez-le pour repartir de zéro.']]],
       ['before', 'Avant de monter en scène', [['Essayez dans la salle', 'Le Wi-Fi du lieu ou invité peut bloquer la connexion. Appairez avant l’arrivée du public.'], ['Chargez le téléphone', 'Il reste dans votre main tout du long.'], ['Prévoyez un secours', 'Sachez avancer depuis le clavier.']]],
       ['fix', 'En cas de souci', [['Le téléphone ne se connecte pas', 'Vérifiez qu’Internet fonctionne des deux côtés, puis créez un nouveau code.'], ['L’appairage est bloqué', 'Cinq codes faux le bloquent. Créez un nouveau code.'], ['Aucune note', 'Utilisez le bouton de rechargement. Sur Mac, vérifiez l’autorisation d’automatisation.']]],
     ] },

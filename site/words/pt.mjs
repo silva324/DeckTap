@@ -16,7 +16,7 @@ export default {
     title: 'Faça uma apresentação curta', text: 'É tudo a fingir. Passe os diapositivos no telemóvel, arraste para apontar e ponha o ecrã a preto.',
     room: 'O que a sala vê', phone: 'O seu telemóvel',
     prev: 'Anterior', next: 'Seguinte', laser: 'Laser', spot: 'Foco', black: 'Ecrã preto', again: 'Recomeçar',
-    pad: 'Arraste aqui para apontar', padKeys: 'Use as setas do teclado para mover o ponteiro.', macOnly: 'O laser e o foco só aparecem no projetor com um Mac.',
+    pad: 'Arraste aqui para apontar', padKeys: 'Use as setas do teclado para mover o ponteiro.', macOnly: 'Numa apresentação a sério, o laser e o foco precisam de um Mac.',
     slideOf: 'Diapositivo {n} de {total}', blacked: 'O ecrã está preto',
   },
   talk: [
@@ -34,12 +34,12 @@ export default {
     note: 'Também pode ligar pela rede local, sem o túnel. Faça-o apenas numa rede em que confie: aí a própria página não está protegida.' },
   get: { title: 'Obter o DeckTap', none: 'Ainda não há descarga aqui.', noneText: 'Aparecerá nesta página quando houver uma para lhe dar.', text: 'Gratuito. Instale no computador que passa os diapositivos.', mac: 'Descarregar para Mac', windows: 'Descarregar para Windows', macNote: 'Na primeira vez o Mac vai avisar, porque a aplicação não é assinada com um certificado da Apple. Abra Definições do Sistema, depois Privacidade e Segurança, e escolha Abrir mesmo assim.', source: 'Ver o código' },
   honest: { needTitle: 'O que precisa', need: ['Um computador Mac ou Windows com Microsoft PowerPoint', 'Um telemóvel com câmara e navegador', 'Internet nos dois para a ligação habitual'],
-    notTitle: 'O que não faz', not: ['Não controla o Keynote nem o Google Slides', 'O laser e o foco não aparecem no projetor com Windows', 'Não passa diapositivos em Linux'] },
+    notTitle: 'O que não faz', not: ['Não controla o Keynote nem o Google Slides', 'Com um computador Windows não há laser nem foco', 'Não passa diapositivos em Linux'] },
   footer: { line: 'O telemóvel como comando de apresentações.', by: 'Um projeto Volaro' },
   use: { title: 'Como usar o DeckTap', intro: 'Desde abrir a apresentação até ao último diapositivo.',
     parts: [
       ['first', 'Emparelhar o telemóvel', [['Abrir a apresentação', 'Tenha-a aberta no PowerPoint do computador.'], ['Abrir o DeckTap', 'Uma janela mostra um código QR e um PIN. Num Mac, permita que controle o PowerPoint quando for pedido.'], ['Ler o código e escrever o PIN', 'Enquanto o faz, mantenha a janela fora do projetor.']]],
-      ['talk', 'Durante a apresentação', [['Passar', 'Toque em Seguinte ou Anterior, ou deslize. No menu pode saltar para qualquer diapositivo.'], ['Ler', 'Junte ou afaste dois dedos nas notas para mudar o tamanho do texto.'], ['Apontar', 'Escolha Laser ou Foco e arraste. Aparece no projetor com um Mac.'], ['Parar a sala', 'O ecrã preto está no menu.'], ['Ver o tempo', 'O cronómetro está no topo. Toque para voltar a zero.']]],
+      ['talk', 'Durante a apresentação', [['Passar', 'Toque em Seguinte ou Anterior, ou deslize. No menu pode saltar para qualquer diapositivo.'], ['Ler', 'Junte ou afaste dois dedos nas notas para mudar o tamanho do texto.'], ['Apontar', 'Com um Mac, escolha Laser ou Foco e arraste.'], ['Parar a sala', 'O ecrã preto está no menu.'], ['Ver o tempo', 'O cronómetro está no topo. Toque para voltar a zero.']]],
       ['before', 'Antes de subir ao palco', [['Experimentar na sala', 'O Wi-Fi do local ou de convidados pode bloquear ligações. Emparelhe antes de chegar gente.'], ['Carregar o telemóvel', 'Vai estar na sua mão toda a apresentação.'], ['Ter um plano B', 'Saiba passar os diapositivos no teclado.']]],
       ['fix', 'Se algo correr mal', [['O telemóvel não liga', 'Confirme que os dois têm Internet e peça um novo código no computador.'], ['O emparelhamento bloqueou', 'Cinco PIN errados bloqueiam. Peça um novo código.'], ['Não aparecem notas', 'Use o botão de recarregar no telemóvel. Num Mac, veja a permissão de Automação.']]],
     ] },

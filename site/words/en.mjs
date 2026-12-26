@@ -16,7 +16,7 @@ export default {
     title: 'Give a short talk', text: 'This is all pretend. Move the slides from the phone, drag to point, and black out the screen.',
     room: 'What the room sees', phone: 'Your phone',
     prev: 'Back', next: 'Next', laser: 'Laser', spot: 'Spotlight', black: 'Black screen', again: 'Start again',
-    pad: 'Drag here to point', padKeys: 'Use the arrow keys to move the pointer.', macOnly: 'Laser and spotlight show on the projector with a Mac only.',
+    pad: 'Drag here to point', padKeys: 'Use the arrow keys to move the pointer.', macOnly: 'With a real presentation, laser and spotlight need a Mac.',
     slideOf: 'Slide {n} of {total}', blacked: 'The screen is black',
   },
   talk: [
@@ -34,12 +34,12 @@ export default {
     note: 'You can also connect over your local network, without the tunnel. Do that only on a network you trust: the page itself is not protected there.' },
   get: { title: 'Get DeckTap', none: 'There is no download here yet.', noneText: 'This page will carry it when there is one to give you.', text: 'Free. Install it on the computer that runs your slides.', mac: 'Download for Mac', windows: 'Download for Windows', macNote: 'Your Mac will warn you the first time, because the app isn’t signed with an Apple certificate. Open System Settings, then Privacy & Security, and choose Open Anyway.', source: 'See the code' },
   honest: { needTitle: 'What you need', need: ['A Mac or a Windows computer with Microsoft PowerPoint', 'A phone with a camera and a browser', 'Internet on both for the usual connection'],
-    notTitle: 'What it doesn’t do', not: ['It doesn’t control Keynote or Google Slides', 'The laser and spotlight don’t show on a Windows projector', 'It doesn’t run your slides on Linux'] },
+    notTitle: 'What it doesn’t do', not: ['It doesn’t control Keynote or Google Slides', 'There’s no laser or spotlight with a Windows computer', 'It doesn’t run your slides on Linux'] },
   footer: { line: 'Your phone as a presentation remote.', by: 'A Volaro project' },
   use: { title: 'How to use DeckTap', intro: 'From opening your deck to the last slide.',
     parts: [
       ['first', 'Pair your phone', [['Open your deck', 'Have the presentation open in PowerPoint on your computer.'], ['Open DeckTap', 'A window shows a QR code and a PIN. On a Mac, allow it to control PowerPoint when asked.'], ['Scan and type the PIN', 'Keep the window off the projector while you do it.']]],
-      ['talk', 'During the talk', [['Move', 'Tap Next or Prev, or swipe. You can also jump to any slide from the menu.'], ['Read', 'Pinch the notes to make the text larger or smaller.'], ['Point', 'Choose Laser or Spot and drag. It shows on the projector with a Mac.'], ['Pause the room', 'Black screen is in the menu.'], ['Keep time', 'The timer is at the top. Tap it to start from zero.']]],
+      ['talk', 'During the talk', [['Move', 'Tap Next or Prev, or swipe. You can also jump to any slide from the menu.'], ['Read', 'Pinch the notes to make the text larger or smaller.'], ['Point', 'With a Mac, choose Laser or Spot and drag.'], ['Pause the room', 'Black screen is in the menu.'], ['Keep time', 'The timer is at the top. Tap it to start from zero.']]],
       ['before', 'Before you go on stage', [['Try it in the room', 'Venue and guest Wi-Fi can block connections. Pair once before people arrive.'], ['Charge your phone', 'It stays in your hand the whole talk.'], ['Keep a backup', 'Know how to move the slides from the keyboard.']]],
       ['fix', 'If something goes wrong', [['The phone doesn’t connect', 'Check both have internet, then make a new pairing code on the computer.'], ['Pairing is locked', 'Five wrong PINs lock it. Make a new pairing code.'], ['No notes appear', 'Use the reload button on the phone. On a Mac, check the Automation permission.']]],
     ] },
