@@ -25,7 +25,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/procutil"
+	"github.com/volaroai/DeckTap/internal/procutil"
 )
 
 var (

@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/silva324/DeckTap/actions/workflows/ci.yml"><img src="https://github.com/silva324/DeckTap/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
-  <a href="https://github.com/silva324/DeckTap/releases"><img src="https://img.shields.io/github/v/release/silva324/DeckTap?color=emerald" alt="Latest Release" /></a>
+  <a href="https://github.com/volaroai/DeckTap/actions/workflows/ci.yml"><img src="https://github.com/volaroai/DeckTap/actions/workflows/ci.yml/badge.svg" alt="CI Status" /></a>
+  <a href="https://github.com/volaroai/DeckTap/releases"><img src="https://img.shields.io/github/v/release/volaroai/DeckTap?color=emerald" alt="Latest Release" /></a>
   <a href="https://golang.org"><img src="https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat&logo=go" alt="Go Version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
   <a href="https://buymeacoffee.com/silva324"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-orange?style=flat&logo=buy-me-a-coffee" alt="Buy Me A Coffee" /></a>
@@ -29,7 +29,7 @@ Get presenting in less than 30 seconds:
 ```
 
 1. **Launch DeckTap on your computer:** Open `DeckTap.app` on macOS or `DeckTap.exe` on Windows. The in-app desktop window displays a pairing QR code and a 4-digit visual PIN.
-2. **Pair with your phone:** Scan the QR code using your phone camera, or open the web app ([silva324.github.io/DeckTap](https://silva324.github.io/DeckTap)) and tap **Scan QR** with the built-in scanner.
+2. **Pair with your phone:** Scan the QR code using your phone camera, or open the web app ([decktap.volaro.ai](https://decktap.volaro.ai)) and tap **Scan QR** with the built-in scanner.
 3. **Enter the 4-digit PIN:** Type the PIN shown on your computer screen to authorize your encrypted session.
 4. **Present with confidence:** Advance slides with taps or swipes, read speaker notes with color-coded stage direction badges, zoom text with pinch gestures, and point with the laser or spotlight!
 
@@ -48,7 +48,7 @@ DeckTap is designed for speakers who need absolute privacy, reliability, and mod
 - 🎯 **Virtual Laser Pointer & Spotlight:** On-screen presentation overlay with a 16:9 trackpad reticle, touch tracking, instant centering, and optional gyroscope motion tilt aiming.
 - 📝 **Smart Notes, Stage Cues & Pinch Zoom:** Color-coded stage badges (`[DEMO]`, `[PAUSE]`, `[CLICK]`, `[Q&A]`, `[WARN]`) and two-finger pinch-to-zoom (14px–48px) with persistent font preferences.
 - 🖥️ **Multi-Display & Multi-Deck Presenter:** Automatically targets slide show monitors while keeping presenter view on your laptop, with live multi-deck switching.
-- 📦 **Homebrew Cask & 1-Click Updates:** Install effortlessly with `brew install --cask silva324/tap/decktap` and receive automatic release notifications.
+- 📦 **Homebrew Cask & 1-Click Updates:** Install effortlessly with `brew install --cask volaroai/tap/decktap` and receive automatic release notifications.
 
 > 📖 **Detailed Guides & Specifications:**  
 > - For gestures, stage cues, pinch zoom, and pointer controls $\to$ read the [**Presenter & User Guide**](docs/user-guide.md).  
@@ -64,7 +64,7 @@ DeckTap is designed for speakers who need absolute privacy, reliability, and mod
 #### Option A: Homebrew Cask (Recommended)
 Install or update with a single terminal command:
 ```bash
-brew install --cask silva324/tap/decktap
+brew install --cask volaroai/tap/decktap
 ```
 To update in the future:
 ```bash
@@ -72,7 +72,7 @@ brew upgrade --cask decktap
 ```
 
 #### Option B: Direct DMG Download
-Download the latest **Universal `.dmg`** from [Releases](https://github.com/silva324/DeckTap/releases):
+Download the latest **Universal `.dmg`** from [Releases](https://github.com/volaroai/DeckTap/releases):
 1. Download `DeckTap-*-macOS-Universal.dmg`.
 2. Open the disk image and drag **DeckTap** to your `/Applications` folder.
 3. When prompted on first launch, allow DeckTap automation permissions in **System Settings › Privacy & Security › Automation**.
@@ -88,13 +88,13 @@ Download the latest **Universal `.dmg`** from [Releases](https://github.com/silv
 
 ### Windows
 
-Download the latest release package from [Releases](https://github.com/silva324/DeckTap/releases):
+Download the latest release package from [Releases](https://github.com/volaroai/DeckTap/releases):
 - **Setup Installer (Recommended):** Download `DeckTap-*-Setup-Windows-x64.exe` and follow the setup wizard.
 - **Portable ZIP:** Download `DeckTap-*-windows-amd64.zip`, extract, and run `DeckTap.exe`. It runs silently in your System Tray with no distracting command window.
 
 ### Linux
 
-Download `DeckTap-*-linux-amd64.tar.gz` or `DeckTap-*-linux-arm64.tar.gz` from [Releases](https://github.com/silva324/DeckTap/releases):
+Download `DeckTap-*-linux-amd64.tar.gz` or `DeckTap-*-linux-arm64.tar.gz` from [Releases](https://github.com/volaroai/DeckTap/releases):
 ```bash
 tar -xzf DeckTap-*-linux-amd64.tar.gz
 ./DeckTap
@@ -103,7 +103,7 @@ tar -xzf DeckTap-*-linux-amd64.tar.gz
 ### Build from Source
 ```bash
 # Clone the repository
-git clone https://github.com/silva324/DeckTap.git
+git clone https://github.com/volaroai/DeckTap.git
 cd DeckTap
 
 # Run tests

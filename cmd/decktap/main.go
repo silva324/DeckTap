@@ -19,13 +19,13 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/app"
-	"github.com/silva324/DeckTap/internal/nativewin"
-	"github.com/silva324/DeckTap/internal/presenter"
-	"github.com/silva324/DeckTap/internal/qr"
-	"github.com/silva324/DeckTap/internal/tray"
-	"github.com/silva324/DeckTap/internal/tunnel"
-	"github.com/silva324/DeckTap/internal/updater"
+	"github.com/volaroai/DeckTap/internal/app"
+	"github.com/volaroai/DeckTap/internal/nativewin"
+	"github.com/volaroai/DeckTap/internal/presenter"
+	"github.com/volaroai/DeckTap/internal/qr"
+	"github.com/volaroai/DeckTap/internal/tray"
+	"github.com/volaroai/DeckTap/internal/tunnel"
+	"github.com/volaroai/DeckTap/internal/updater"
 )
 
 var version = "0.0.1"

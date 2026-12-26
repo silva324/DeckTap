@@ -11,7 +11,7 @@ import (
 
 	"fyne.io/systray"
 
-	"github.com/silva324/DeckTap/internal/app"
+	"github.com/volaroai/DeckTap/internal/app"
 )
 
 // Supported reports whether this build has a tray.
@@ -162,7 +162,7 @@ func setup(h *app.Host, openURL func(string)) {
 				h.Reset()
 				openURL(h.AdminURL())
 			case <-mAbout.ClickedCh:
-				_ = OpenURL("https://github.com/silva324/DeckTap")
+				_ = OpenURL("https://github.com/volaroai/DeckTap")
 			case <-mQuit.ClickedCh:
 				go h.Quit()
 				systray.Quit()

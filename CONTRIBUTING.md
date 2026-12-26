@@ -54,7 +54,7 @@ docs(readme): add installation guide for Windows winget
 ### Building & Running
 ```bash
 # Clone the repository
-git clone https://github.com/silva324/DeckTap.git
+git clone https://github.com/volaroai/DeckTap.git
 cd DeckTap
 
 # Run unit and integration tests

@@ -13,13 +13,13 @@ import (
 	"sync"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/admin"
-	"github.com/silva324/DeckTap/internal/pointer"
-	"github.com/silva324/DeckTap/internal/presenter"
-	"github.com/silva324/DeckTap/internal/session"
-	"github.com/silva324/DeckTap/internal/tunnel"
-	"github.com/silva324/DeckTap/internal/updater"
-	"github.com/silva324/DeckTap/internal/webui"
+	"github.com/volaroai/DeckTap/internal/admin"
+	"github.com/volaroai/DeckTap/internal/pointer"
+	"github.com/volaroai/DeckTap/internal/presenter"
+	"github.com/volaroai/DeckTap/internal/session"
+	"github.com/volaroai/DeckTap/internal/tunnel"
+	"github.com/volaroai/DeckTap/internal/updater"
+	"github.com/volaroai/DeckTap/internal/webui"
 )
 
 type Mode string
@@ -31,7 +31,7 @@ const (
 )
 
 // DefaultPWAURL is the canonical PWA origin hosted on GitHub Pages.
-const DefaultPWAURL = "https://silva324.github.io/DeckTap/"
+const DefaultPWAURL = "https://decktap.volaro.ai/"
 
 type Config struct {
 	Mode         Mode
@@ -169,7 +169,7 @@ func (h *Host) allowedOrigin(origin string) bool {
 		return true
 	}
 	// Allow canonical GitHub Pages PWA origin
-	if cleanOrigin == "https://silva324.github.io" {
+	if cleanOrigin == "https://decktap.volaro.ai" {
 		return true
 	}
 	// Allow custom PWAURL origin if configured

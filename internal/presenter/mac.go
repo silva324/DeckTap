@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/pptx"
+	"github.com/volaroai/DeckTap/internal/pptx"
 )
 
 // Mac drives Microsoft PowerPoint for Mac through AppleScript (osascript).

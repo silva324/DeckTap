@@ -15,7 +15,7 @@ import (
 
 // DefaultRepoOwner and DefaultRepoName define the GitHub repository.
 const (
-	DefaultRepoOwner = "silva324"
+	DefaultRepoOwner = "volaroai"
 	DefaultRepoName  = "DeckTap"
 )
 
