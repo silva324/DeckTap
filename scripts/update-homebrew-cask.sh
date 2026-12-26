@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# update-homebrew-cask.sh — Updates Casks/decktap.rb in silva324/homebrew-tap
+# update-homebrew-cask.sh — Updates Casks/decktap.rb in volaroai/homebrew-tap
 set -euo pipefail
 
-REPO="silva324/DeckTap"
-TAP_REPO="silva324/homebrew-tap"
+REPO="volaroai/DeckTap"
+TAP_REPO="volaroai/homebrew-tap"
 
 VERSION="${1:-}"
 if [ -z "$VERSION" ]; then
@@ -28,10 +28,10 @@ cask "decktap" do
   version "${VERSION}"
   sha256 "${SHA256}"
 
-  url "https://github.com/silva324/DeckTap/releases/download/v#{version}/DeckTap-v#{version}-macOS-Universal.dmg"
+  url "https://github.com/volaroai/DeckTap/releases/download/v#{version}/DeckTap-v#{version}-macOS-Universal.dmg"
   name "DeckTap"
   desc "Control presentations from your phone with notes and laser pointer"
-  homepage "https://github.com/silva324/DeckTap"
+  homepage "https://github.com/volaroai/DeckTap"
 
   livecheck do
     url :url

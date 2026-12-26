@@ -18,9 +18,9 @@ import (
 	"sync"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/e2ee"
-	"github.com/silva324/DeckTap/internal/qr"
-	"github.com/silva324/DeckTap/internal/updater"
+	"github.com/volaroai/DeckTap/internal/e2ee"
+	"github.com/volaroai/DeckTap/internal/qr"
+	"github.com/volaroai/DeckTap/internal/updater"
 )
 
 // View is what the page shows.
@@ -904,13 +904,13 @@ body {
 	if v.Mode == "lan" {
 		b.WriteString("Local Wi-Fi Mode · Direct IP: " + html.EscapeString(v.LANIP) + " · Use only on a network you trust")
 	} else if v.PublicHost != "" {
-		b.WriteString("Web App: silva324.github.io/DeckTap · Host: " + html.EscapeString(v.PublicHost))
+		b.WriteString("Web App: decktap-app.volaro.ai · Host: " + html.EscapeString(v.PublicHost))
 	} else {
-		b.WriteString("Web App: silva324.github.io/DeckTap")
+		b.WriteString("Web App: decktap-app.volaro.ai")
 	}
 	b.WriteString(`</div>
   <div class="footer-links">
-    <a href="https://github.com/silva324/DeckTap" target="_blank" rel="noopener" class="footer-link" id="footer-version-link">DeckTap ` + html.EscapeString(v.CurrentVersion) + ` · GitHub Repository</a>
+    <a href="https://github.com/volaroai/DeckTap" target="_blank" rel="noopener" class="footer-link" id="footer-version-link">DeckTap ` + html.EscapeString(v.CurrentVersion) + ` · GitHub Repository</a>
     <span class="footer-sep">·</span>
     <button type="button" class="footer-btn" id="btn-footer-reload-deck" onclick="reloadDeckNow()">Reload notes</button>
     <span class="footer-sep">·</span>
@@ -1008,7 +1008,7 @@ async function refreshStatus() {
       } else if (data.publicHost) {
         tInfo.textContent = "Tunnel: " + data.publicHost;
       } else {
-        tInfo.textContent = "Web App: silva324.github.io/DeckTap";
+        tInfo.textContent = "Web App: decktap-app.volaro.ai";
       }
     }
 

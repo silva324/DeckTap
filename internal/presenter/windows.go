@@ -17,8 +17,8 @@ import (
 	"time"
 	"unicode/utf16"
 
-	"github.com/silva324/DeckTap/internal/pptx"
-	"github.com/silva324/DeckTap/internal/procutil"
+	"github.com/volaroai/DeckTap/internal/pptx"
+	"github.com/volaroai/DeckTap/internal/procutil"
 )
 
 //go:embed bridge.ps1

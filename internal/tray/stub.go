@@ -2,7 +2,7 @@
 
 package tray
 
-import "github.com/silva324/DeckTap/internal/app"
+import "github.com/volaroai/DeckTap/internal/app"
 
 func Supported() bool                                      { return false }
 func Quit()                                                {}

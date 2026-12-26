@@ -6,7 +6,7 @@
   #define MyAppVersion "0.0.1"
 #endif
 #define MyAppPublisher "Volaro"
-#define MyAppURL "https://github.com/silva324/DeckTap"
+#define MyAppURL "https://github.com/volaroai/DeckTap"
 #define MyAppExeName "DeckTap.exe"
 
 [Setup]

@@ -1,4 +1,4 @@
-module github.com/silva324/DeckTap
+module github.com/volaroai/DeckTap
 
 go 1.26.12
 

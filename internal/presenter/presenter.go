@@ -7,7 +7,7 @@ import (
 	"errors"
 	"strings"
 
-	"github.com/silva324/DeckTap/internal/pptx"
+	"github.com/volaroai/DeckTap/internal/pptx"
 )
 
 // DeckInfo represents an open presentation deck.

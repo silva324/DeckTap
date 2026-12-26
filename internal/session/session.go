@@ -33,8 +33,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/e2ee"
-	"github.com/silva324/DeckTap/internal/ws"
+	"github.com/volaroai/DeckTap/internal/e2ee"
+	"github.com/volaroai/DeckTap/internal/ws"
 )
 
 type State string

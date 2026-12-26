@@ -11,10 +11,10 @@ import (
 	"sync"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/pointer"
-	"github.com/silva324/DeckTap/internal/pptx"
-	"github.com/silva324/DeckTap/internal/presenter"
-	"github.com/silva324/DeckTap/internal/session"
+	"github.com/volaroai/DeckTap/internal/pointer"
+	"github.com/volaroai/DeckTap/internal/pptx"
+	"github.com/volaroai/DeckTap/internal/presenter"
+	"github.com/volaroai/DeckTap/internal/session"
 )
 
 // Sync keeps the phone in step with the presentation app: it polls the controller,

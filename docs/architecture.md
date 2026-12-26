@@ -39,7 +39,7 @@ This document outlines the architectural components, cryptographic invariants, a
 
 ### 2.1 URI Format & Out-of-Band Key Generation
 ```text
-https://silva324.github.io/DeckTap/#<PairingToken>.<MasterKey>
+https://decktap-app.volaro.ai/#<PairingToken>.<MasterKey>
 ```
 * **Master Encryption Key ($K_{enc}$)**: 32 cryptographically secure bytes (`crypto/rand`), base64URL encoded.
 * **Pairing Token ($T_{pair}$)**: 16 random bytes, base64URL encoded.

@@ -15,11 +15,11 @@ import (
 	"testing"
 	"time"
 
-	"github.com/silva324/DeckTap/internal/e2ee"
-	"github.com/silva324/DeckTap/internal/pptx"
-	"github.com/silva324/DeckTap/internal/presenter"
-	"github.com/silva324/DeckTap/internal/session"
-	"github.com/silva324/DeckTap/internal/ws"
+	"github.com/volaroai/DeckTap/internal/e2ee"
+	"github.com/volaroai/DeckTap/internal/pptx"
+	"github.com/volaroai/DeckTap/internal/presenter"
+	"github.com/volaroai/DeckTap/internal/session"
+	"github.com/volaroai/DeckTap/internal/ws"
 )
 
 const fakeCloudflared = `#!/bin/sh
@@ -185,7 +185,7 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	h := newTestHost(t, ModeTunnel)
 	waitFor(t, "tunnel online", func() bool { return h.Snapshot().TunnelState == TunnelOnline })
 	url := h.PairingURL()
-	if !strings.HasPrefix(url, "https://silva324.github.io/DeckTap/#") || !strings.Contains(url, "@fake-") || !strings.Contains(url, ".trycloudflare.com") {
+	if !strings.HasPrefix(url, "https://decktap-app.volaro.ai/#") || !strings.Contains(url, "@fake-") || !strings.Contains(url, ".trycloudflare.com") {
 		t.Fatalf("pairing url %q", url)
 	}
 	directURL := h.DirectURL()
@@ -198,10 +198,10 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	if !h.allowedOrigin(public) {
 		t.Fatalf("expected public origin %q to be allowed", public)
 	}
-	if !h.allowedOrigin("https://silva324.github.io") {
-		t.Fatal("expected canonical PWA origin https://silva324.github.io to be allowed")
+	if !h.allowedOrigin("https://decktap-app.volaro.ai") {
+		t.Fatal("expected canonical PWA origin https://decktap-app.volaro.ai to be allowed")
 	}
-	if !h.allowedOrigin("https://silva324.github.io/") {
+	if !h.allowedOrigin("https://decktap-app.volaro.ai/") {
 		t.Fatal("expected canonical PWA origin with trailing slash to be allowed")
 	}
 	if !h.allowedOrigin("null") {
@@ -215,7 +215,7 @@ func TestTunnelModeLockoutAndReset(t *testing.T) {
 	}
 
 	// cloudflared forwards to 127.0.0.1, the browser Origin is the canonical PWA
-	p := pair(t, h, "https://silva324.github.io")
+	p := pair(t, h, "https://decktap-app.volaro.ai")
 	p.send(t, map[string]any{"action": "PING"})
 	p.recvType(t, "PONG")
 

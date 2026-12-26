@@ -83,13 +83,13 @@ func TestServiceCheckMock(t *testing.T) {
 	mockBody := `{
 		"tag_name": "v2.1.0",
 		"name": "DeckTap v2.1.0",
-		"html_url": "https://github.com/silva324/DeckTap/releases/tag/v2.1.0",
+		"html_url": "https://github.com/volaroai/DeckTap/releases/tag/v2.1.0",
 		"body": "Awesome new features!",
 		"assets": [
 			{
 				"name": "DeckTap-2.1.0-macOS-Universal.dmg",
 				"size": 12345,
-				"browser_download_url": "https://github.com/silva324/DeckTap/releases/download/v2.1.0/DeckTap-2.1.0-macOS-Universal.dmg"
+				"browser_download_url": "https://github.com/volaroai/DeckTap/releases/download/v2.1.0/DeckTap-2.1.0-macOS-Universal.dmg"
 			}
 		]
 	}`
@@ -119,7 +119,7 @@ func TestServiceCheckMock(t *testing.T) {
 		CurrentVer:   "2.0.0",
 		LatestVer:    "v2.1.0",
 		ReleaseTitle: "DeckTap v2.1.0",
-		DownloadURL:  "https://github.com/silva324/DeckTap/releases/download/v2.1.0/DeckTap-2.1.0-macOS-Universal.dmg",
+		DownloadURL:  "https://github.com/volaroai/DeckTap/releases/download/v2.1.0/DeckTap-2.1.0-macOS-Universal.dmg",
 	}
 
 	st := svc.Status()
@@ -130,7 +130,7 @@ func TestServiceCheckMock(t *testing.T) {
 	if err := svc.OpenReleasePage(); err != nil {
 		t.Fatal(err)
 	}
-	if openedURL != "https://github.com/silva324/DeckTap/releases" {
+	if openedURL != "https://github.com/volaroai/DeckTap/releases" {
 		t.Fatalf("expected opened release page URL, got %q", openedURL)
 	}
 }
@@ -139,7 +139,7 @@ func TestServiceCheckETagConditional(t *testing.T) {
 	mockBody := `{
 		"tag_name": "v0.9.0",
 		"name": "DeckTap v0.9.0",
-		"html_url": "https://github.com/silva324/DeckTap/releases/tag/v0.9.0",
+		"html_url": "https://github.com/volaroai/DeckTap/releases/tag/v0.9.0",
 		"body": "Release 0.9.0",
 		"assets": []
 	}`
