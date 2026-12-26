@@ -9,7 +9,6 @@
   <a href="https://github.com/silva324/DeckTap/releases"><img src="https://img.shields.io/github/v/release/silva324/DeckTap?color=emerald" alt="Latest Release" /></a>
   <a href="https://golang.org"><img src="https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat&logo=go" alt="Go Version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT" /></a>
-  <a href="https://buymeacoffee.com/silva324"><img src="https://img.shields.io/badge/Buy%20Me%20A%20Coffee-Donate-orange?style=flat&logo=buy-me-a-coffee" alt="Buy Me A Coffee" /></a>
 </p>
 
 > **DeckTap** is a modern, cross-platform presentation remote, speaker notes reader, and virtual laser pointer with **Zero-Trust End-to-End Encryption (AES-256-GCM)**, **Anti-Shoulder-Surfing PIN verification**, and **instant zero-install pairing**. Control your slides with confidence directly from your phone.
@@ -136,20 +135,6 @@ go build -o bin/decktap ./cmd/decktap
 
 ---
 
-## ☕ Support & Sponsorship
-
-If DeckTap has saved your presentations and kept your speaker notes private, consider supporting continuous development and maintenance:
-
-<p align="center">
-  <a href="https://buymeacoffee.com/silva324" target="_blank">
-    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" />
-  </a>
-</p>
-
-You can also sponsor via [GitHub Sponsors](https://github.com/sponsors/silva324).
-
----
-
 ## 📚 Documentation
 
 Detailed guides and architecture specifications are available in the [`docs/`](docs/) directory:
@@ -170,4 +155,4 @@ Detailed guides and architecture specifications are available in the [`docs/`](d
 
 ## 📄 License
 
-This project is licensed under the [MIT License](LICENSE) &copy; 2026 Miguel Silva and contributors.
+This project is licensed under the [MIT License](LICENSE).

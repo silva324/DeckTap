@@ -234,6 +234,9 @@ static void closePointerNative(void) {
 */
 import "C"
 
+// Supported reports whether this build can draw the overlay.
+const Supported = true
+
 type darwinController struct{}
 
 func newPlatform() Controller {
