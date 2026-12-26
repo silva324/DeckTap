@@ -1,5 +1,32 @@
 # Changelog
 
+## [0.11.2](https://github.com/silva324/DeckTap/compare/v0.11.1...v0.11.2) (2026-12-26)
+
+
+### Bug Fixes
+
+* **app:** close the public tunnel when switching to LAN mode ([#63](https://github.com/silva324/DeckTap/issues/63)) ([d27396b](https://github.com/silva324/DeckTap/commit/d27396b0667b0ce1953e992fe05889eeff43d08e))
+* **build:** build releases with a patched Go and fail CI on known vulnerabilities ([#64](https://github.com/silva324/DeckTap/issues/64)) ([cce4090](https://github.com/silva324/DeckTap/commit/cce40906ede155235a408193db3ec65f136ef4db))
+* **macos:** change the bundle identifier to ai.volaro.decktap ([#70](https://github.com/silva324/DeckTap/issues/70)) ([a6a44f3](https://github.com/silva324/DeckTap/commit/a6a44f368012b63020a2cca0f25f9f005dc41190))
+* **session:** never let pre-auth failures lock out or evict the paired phone ([#56](https://github.com/silva324/DeckTap/issues/56)) ([8f669d2](https://github.com/silva324/DeckTap/commit/8f669d21c2152ecfb504c9240297414c9e88c695))
+* **tunnel:** verify the downloaded cloudflared and keep it up to date ([#65](https://github.com/silva324/DeckTap/issues/65)) ([3e2d215](https://github.com/silva324/DeckTap/commit/3e2d21591959604580fa28f9b2941be9bac04f48))
+* **webui:** hide laser and spotlight where the computer cannot draw them ([#72](https://github.com/silva324/DeckTap/issues/72)) ([dfad284](https://github.com/silva324/DeckTap/commit/dfad28491b2adc421a652248339fc605bc757c90))
+* **webui:** report pairing failures correctly and tighten the published phone page ([#67](https://github.com/silva324/DeckTap/issues/67)) ([ee3e3e1](https://github.com/silva324/DeckTap/commit/ee3e3e170d18ce76adcd6a2454d7d9dcea22db30))
+
+
+### Documentation
+
+* correct security and feature claims and add third-party notices ([#68](https://github.com/silva324/DeckTap/issues/68)) ([8873ee0](https://github.com/silva324/DeckTap/commit/8873ee054d9d87ded28c9eacdebcbbdc33ab2ee4))
+* **strategy:** add product intent, production review, monetization model and plan ([#55](https://github.com/silva324/DeckTap/issues/55)) ([662cbee](https://github.com/silva324/DeckTap/commit/662cbee7bb8ee006cd4a3a90ef661380ff539a31))
+* **strategy:** make Volaro.ai the company behind DeckTap ([#59](https://github.com/silva324/DeckTap/issues/59)) ([b1cfcfa](https://github.com/silva324/DeckTap/commit/b1cfcfab6ebd1652216c9e60a2690358d493ced4))
+
+
+### Miscellaneous Chores
+
+* remove strategy documents and donation links, set publisher to Volaro ([#69](https://github.com/silva324/DeckTap/issues/69)) ([d447240](https://github.com/silva324/DeckTap/commit/d44724054b47a6cb10c06ac83ba7eb81d791147e))
+* **repo:** remove dead packages and rename module to github.com/silva324/DeckTap ([#57](https://github.com/silva324/DeckTap/issues/57)) ([0cea4da](https://github.com/silva324/DeckTap/commit/0cea4da403887fc618e540070581851d083d587b))
+* **site:** add DeckTap's marketing site ([#73](https://github.com/silva324/DeckTap/issues/73)) ([dcc26f5](https://github.com/silva324/DeckTap/commit/dcc26f5a1eb526fb07ecf21a0bee9455c1b6a208))
+
 ## [0.11.1](https://github.com/silva324/DeckTap/compare/v0.11.0...v0.11.1) (2026-10-22)
 
 
