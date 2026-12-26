@@ -91,6 +91,10 @@ type Host struct {
 	tunnelErr   string
 	publicURL   string
 	supervising bool
+	supGen      uint64             // identifies the current tunnel supervisor; stale ones may not touch state
+	supCancel   context.CancelFunc // stops the current supervisor and the cloudflared it is starting
+	supDone     chan struct{}      // closed once that supervisor has returned
+	modeMu      sync.Mutex         // one mode switch at a time
 	listeners   []func()
 	stopping    bool
 }
@@ -262,30 +266,60 @@ func (h *Host) Port() int { return h.ln.Addr().(*net.TCPAddr).Port }
 // AdminURL is the laptop-only pairing page.
 func (h *Host) AdminURL() string { return h.admin.URL() }
 
-func (h *Host) setTunnel(state, errMsg, url string, t *tunnel.Tunnel) {
+// setTunnel publishes the state seen by supervisor gen. It reports false, changing
+// nothing, when that supervisor has been stopped in the meantime.
+func (h *Host) setTunnel(gen uint64, state, errMsg, url string, t *tunnel.Tunnel) bool {
 	h.mu.Lock()
+	if gen != h.supGen {
+		h.mu.Unlock()
+		return false
+	}
 	h.tunnelState, h.tunnelErr, h.publicURL, h.tun = state, errMsg, url, t
 	h.mu.Unlock()
 	h.notify()
+	return true
 }
 
 func (h *Host) startTunnelSupervisor() {
 	h.mu.Lock()
-	if h.supervising || h.stopping {
-		h.mu.Unlock()
+	defer h.mu.Unlock()
+	if h.supervising || h.stopping || h.cfg.Mode != ModeTunnel {
 		return
 	}
+	ctx, cancel := context.WithCancel(h.ctx)
+	done := make(chan struct{})
 	h.supervising = true
-	h.mu.Unlock()
-	go h.superviseTunnel()
+	h.supGen++
+	h.supCancel, h.supDone = cancel, done
+	go h.superviseTunnel(ctx, h.supGen, done)
 }
 
-// supervisorExit atomically decides whether the supervisor must stop; deciding and
+// stopTunnelSupervisor stops the supervisor and its cloudflared, including one that is
+// still starting, and returns once both are gone. Nothing restarts them until
+// startTunnelSupervisor is called again.
+func (h *Host) stopTunnelSupervisor() {
+	h.mu.Lock()
+	cancel, done := h.supCancel, h.supDone
+	h.supCancel, h.supDone = nil, nil
+	h.supervising = false
+	h.supGen++
+	h.mu.Unlock()
+	if cancel != nil {
+		cancel()
+		<-done
+	}
+	h.stopTunnel(TunnelOff)
+}
+
+// supervisorExit atomically decides whether supervisor gen must stop; deciding and
 // clearing `supervising` under one lock means Reset can never miss a restart.
-func (h *Host) supervisorExit(force bool) bool {
+func (h *Host) supervisorExit(ctx context.Context, gen uint64) bool {
 	h.mu.Lock()
 	defer h.mu.Unlock()
-	if force || h.stopping || h.ctx.Err() != nil || h.tunnelState == TunnelLocked {
+	if gen != h.supGen {
+		return true
+	}
+	if h.stopping || ctx.Err() != nil || h.tunnelState == TunnelLocked {
 		h.supervising = false
 		return true
 	}
@@ -294,41 +328,49 @@ func (h *Host) supervisorExit(force bool) bool {
 
 // superviseTunnel keeps one quick tunnel alive. A new tunnel means a new URL, so the
 // pairing is reset (the paired phone could never reach the new URL anyway).
-func (h *Host) superviseTunnel() {
+func (h *Host) superviseTunnel(ctx context.Context, gen uint64, done chan struct{}) {
+	defer close(done)
 	backoff := 2 * time.Second
 	for first := true; ; first = false {
-		if h.supervisorExit(false) {
+		if h.supervisorExit(ctx, gen) {
 			return
 		}
-		h.setTunnel(TunnelStarting, "", "", nil)
-		ctx, cancel := context.WithTimeout(h.ctx, 45*time.Second)
-		t, err := h.startTunnel(ctx)
+		h.setTunnel(gen, TunnelStarting, "", "", nil)
+		startCtx, cancel := context.WithTimeout(ctx, 45*time.Second)
+		t, err := h.startTunnel(startCtx)
 		cancel()
 		if err != nil {
 			h.log.Warn("tunnel failed to start", "err", err)
-			h.setTunnel(TunnelFailed, err.Error(), "", nil)
+			h.setTunnel(gen, TunnelFailed, err.Error(), "", nil)
 			select {
-			case <-h.ctx.Done():
+			case <-ctx.Done():
 			case <-time.After(backoff):
 			}
 			backoff = min(backoff*2, 30*time.Second)
 			continue
 		}
 		backoff = 2 * time.Second
+		if ctx.Err() != nil {
+			t.Stop()
+			continue
+		}
 		if !first && h.Hub.Status().State == session.Paired {
 			h.Hub.Reset()
 		}
 		h.log.Info("tunnel online", "provider", t.Provider, "url", t.URL)
-		h.setTunnel(TunnelOnline, "", t.URL, t)
+		if !h.setTunnel(gen, TunnelOnline, "", t.URL, t) {
+			t.Stop()
+			return
+		}
 
 		select {
-		case <-h.ctx.Done():
+		case <-ctx.Done():
 			t.Stop()
 		case <-t.Done():
 			h.log.Warn("tunnel exited", "err", t.Err())
 		}
 		h.mu.Lock()
-		if h.tunnelState == TunnelOnline && h.tun == t { // dropped by itself, not stopped by us
+		if gen == h.supGen && h.tunnelState == TunnelOnline && h.tun == t { // dropped by itself, not stopped by us
 			h.tunnelState, h.tunnelErr, h.publicURL, h.tun = TunnelFailed, "tunnel dropped, reconnecting", "", nil
 		}
 		h.mu.Unlock()
@@ -359,7 +401,7 @@ func (h *Host) stopTunnel(state string) {
 // onLockout destroys the tunnel after too many failed handshakes (SPEC-SEC-001 §4).
 func (h *Host) onLockout() {
 	h.log.Error("too many failed attempts: tunnel destroyed; use Reset to start again")
-	if h.cfg.Mode == ModeTunnel {
+	if h.mode() == ModeTunnel {
 		h.stopTunnel(TunnelLocked)
 	}
 }
@@ -368,7 +410,7 @@ func (h *Host) onLockout() {
 // it also brings up a brand-new tunnel (new URL).
 func (h *Host) Reset() {
 	h.Hub.Reset()
-	if h.cfg.Mode == ModeTunnel {
+	if h.mode() == ModeTunnel {
 		h.mu.Lock()
 		if h.tunnelState == TunnelLocked {
 			h.tunnelState = TunnelStarting // a still-running supervisor will now loop instead of exiting
@@ -380,6 +422,12 @@ func (h *Host) Reset() {
 		}
 	}
 	h.notify()
+}
+
+func (h *Host) mode() Mode {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	return h.cfg.Mode
 }
 
 // DirectURL returns the direct tunnel, LAN, or loopback URL without canonical PWA wrapping.
@@ -543,6 +591,9 @@ func (h *Host) adminView() admin.View {
 
 // SetMode dynamically switches the host's operating mode between ModeTunnel, ModeLAN, and ModeLocal.
 func (h *Host) SetMode(m Mode) error {
+	h.modeMu.Lock()
+	defer h.modeMu.Unlock()
+
 	h.mu.Lock()
 	if h.cfg.Mode == m {
 		h.mu.Unlock()
@@ -554,10 +605,9 @@ func (h *Host) SetMode(m Mode) error {
 
 	h.log.Info("switching operating mode", "from", prevMode, "to", m)
 
-	// Stop current tunnel if transitioning away from ModeTunnel
+	// Leaving ModeTunnel must close the public tunnel before anything else happens.
 	if prevMode == ModeTunnel {
-		h.supervisorExit(true)
-		h.stopTunnel(TunnelOff)
+		h.stopTunnelSupervisor()
 	}
 
 	targetBind := "127.0.0.1"
@@ -666,7 +716,7 @@ func (h *Host) Shutdown() {
 	h.mu.Unlock()
 	h.Hub.Shutdown()
 	time.Sleep(150 * time.Millisecond) // let the close frame reach the phone
-	h.stopTunnel(TunnelOff)
+	h.stopTunnelSupervisor()
 	if h.cancel != nil {
 		h.cancel()
 	}

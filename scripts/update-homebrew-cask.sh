@@ -46,7 +46,7 @@ cask "decktap" do
   zap trash: [
     "~/.decktap",
     "~/Library/Application Support/DeckTap",
-    "~/Library/Preferences/com.decktap.plist",
+    "~/Library/Preferences/ai.volaro.decktap.plist",
   ]
 end
 EOF

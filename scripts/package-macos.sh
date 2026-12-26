@@ -50,7 +50,7 @@ cat <<EOF > "${APP_BUNDLE}/Contents/Info.plist"
     <key>CFBundleExecutable</key>
     <string>DeckTap</string>
     <key>CFBundleIdentifier</key>
-    <string>com.silva324.decktap</string>
+    <string>ai.volaro.decktap</string>
     <key>CFBundleName</key>
     <string>${APP_NAME}</string>
     <key>CFBundleDisplayName</key>

@@ -11,6 +11,9 @@ import (
 	"bufio"
 	"compress/gzip"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
@@ -85,136 +88,162 @@ func FindBinary(explicit string) (string, error) {
 	if runtime.GOOS == "windows" {
 		binName = "cloudflared.exe"
 	}
-	cacheDir := filepath.Join(homeDir, ".decktap", "bin")
+	// The directory name changed when verification was added, so that a binary cached
+	// without it is never run again.
+	cacheDir := filepath.Join(homeDir, ".decktap", "cloudflared")
 	cachedPath := filepath.Join(cacheDir, binName)
 
-	if st, err := os.Stat(cachedPath); err == nil && !st.IsDir() {
+	cached, statErr := os.Stat(cachedPath)
+	have := statErr == nil && !cached.IsDir()
+	if have && time.Since(cached.ModTime()) < refreshAfter {
 		return cachedPath, nil
 	}
-
-	// Legacy cache directory fallback
-	legacyPath := filepath.Join(homeDir, ".pptx-remote", "bin", binName)
-	if st, err := os.Stat(legacyPath); err == nil && !st.IsDir() {
-		return legacyPath, nil
+	err = os.MkdirAll(cacheDir, 0o755)
+	if err == nil {
+		err = downloadRelease(latestReleaseAPI, cachedPath, runtime.GOOS, runtime.GOARCH)
 	}
-
-	if err := os.MkdirAll(cacheDir, 0755); err == nil {
-		if err := downloadRelease(cachedPath); err == nil {
-			_ = os.Chmod(cachedPath, 0755)
+	if err != nil {
+		if have { // an older verified copy still works, for example when offline
 			return cachedPath, nil
 		}
+		return "", fmt.Errorf("%w (automatic download failed: %v)", ErrNotInstalled, err)
 	}
-
-	return "", ErrNotInstalled
+	return cachedPath, nil
 }
 
-func downloadRelease(targetPath string) error {
-	var assetName string
-	var isTgz bool
+const (
+	latestReleaseAPI = "https://api.github.com/repos/cloudflare/cloudflared/releases/latest"
+	// refreshAfter is how old the downloaded copy may get before a newer one is fetched.
+	refreshAfter    = 30 * 24 * time.Hour
+	maxDownloadSize = 200 << 20
+)
 
-	switch runtime.GOOS {
-	case "darwin":
-		switch runtime.GOARCH {
-		case "arm64":
-			assetName = "cloudflared-darwin-arm64.tgz"
-		case "amd64":
-			assetName = "cloudflared-darwin-amd64.tgz"
-		default:
-			return fmt.Errorf("unsupported darwin architecture: %s", runtime.GOARCH)
-		}
-		isTgz = true
-	case "windows":
-		switch runtime.GOARCH {
-		case "amd64":
-			assetName = "cloudflared-windows-amd64.exe"
-		case "386":
-			assetName = "cloudflared-windows-386.exe"
-		default:
-			return fmt.Errorf("unsupported windows architecture: %s", runtime.GOARCH)
-		}
-		isTgz = false
-	case "linux":
-		switch runtime.GOARCH {
-		case "amd64":
-			assetName = "cloudflared-linux-amd64"
-		case "arm64":
-			assetName = "cloudflared-linux-arm64"
-		default:
-			return fmt.Errorf("unsupported linux architecture: %s", runtime.GOARCH)
-		}
-		isTgz = false
-	default:
-		return fmt.Errorf("unsupported OS: %s", runtime.GOOS)
+var downloadClient = &http.Client{Timeout: 2 * time.Minute}
+
+func releaseAssetName(goos, goarch string) (string, error) {
+	switch goos + "/" + goarch {
+	case "darwin/arm64", "darwin/amd64":
+		return "cloudflared-darwin-" + goarch + ".tgz", nil
+	case "windows/amd64", "windows/386":
+		return "cloudflared-windows-" + goarch + ".exe", nil
+	case "linux/amd64", "linux/arm64":
+		return "cloudflared-linux-" + goarch, nil
 	}
+	return "", fmt.Errorf("unsupported platform: %s/%s", goos, goarch)
+}
 
-	downloadURL := fmt.Sprintf("https://github.com/cloudflare/cloudflared/releases/latest/download/%s", assetName)
+func get(url string) (*http.Response, error) {
+	req, err := http.NewRequest(http.MethodGet, url, nil)
+	if err != nil {
+		return nil, err
+	}
+	req.Header.Set("User-Agent", "DeckTap/1.0")
+	resp, err := downloadClient.Do(req)
+	if err != nil {
+		return nil, fmt.Errorf("download request failed: %w", err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		resp.Body.Close()
+		return nil, fmt.Errorf("server responded with status: %s", resp.Status)
+	}
+	return resp, nil
+}
 
-	req, err := http.NewRequest(http.MethodGet, downloadURL, nil)
+// downloadRelease installs the latest cloudflared at targetPath, and only if its
+// SHA-256 matches the digest GitHub publishes for that release asset.
+func downloadRelease(api, targetPath, goos, goarch string) error {
+	assetName, err := releaseAssetName(goos, goarch)
 	if err != nil {
 		return err
 	}
-	req.Header.Set("User-Agent", "DeckTap/1.0")
-
-	resp, err := http.DefaultClient.Do(req)
+	resp, err := get(api)
 	if err != nil {
-		return fmt.Errorf("download request failed: %w", err)
+		return err
+	}
+	var release struct {
+		Assets []struct {
+			Name   string `json:"name"`
+			URL    string `json:"browser_download_url"`
+			Digest string `json:"digest"`
+		} `json:"assets"`
+	}
+	err = json.NewDecoder(io.LimitReader(resp.Body, 4<<20)).Decode(&release)
+	resp.Body.Close()
+	if err != nil {
+		return fmt.Errorf("read release metadata: %w", err)
+	}
+	var url, want string
+	for _, a := range release.Assets {
+		if a.Name == assetName {
+			url = a.URL
+			want, _ = strings.CutPrefix(a.Digest, "sha256:")
+		}
+	}
+	if url == "" || want == "" {
+		return fmt.Errorf("release has no %s with a sha256 digest", assetName)
+	}
+
+	resp, err = get(url)
+	if err != nil {
+		return err
 	}
 	defer resp.Body.Close()
-
-	if resp.StatusCode != http.StatusOK {
-		return fmt.Errorf("server responded with status: %s", resp.Status)
+	download, err := os.CreateTemp(filepath.Dir(targetPath), "download-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(download.Name())
+	defer download.Close()
+	hash := sha256.New()
+	if _, err := io.Copy(io.MultiWriter(download, hash), io.LimitReader(resp.Body, maxDownloadSize)); err != nil {
+		return err
+	}
+	if got := hex.EncodeToString(hash.Sum(nil)); !strings.EqualFold(got, want) {
+		return fmt.Errorf("%s does not match its published sha256", assetName)
+	}
+	if _, err := download.Seek(0, io.SeekStart); err != nil {
+		return err
 	}
 
-	tempFile := targetPath + ".tmp"
-	defer os.Remove(tempFile)
-
-	if isTgz {
-		gzr, err := gzip.NewReader(resp.Body)
+	var binary io.Reader = download
+	if strings.HasSuffix(assetName, ".tgz") {
+		gzr, err := gzip.NewReader(download)
 		if err != nil {
 			return err
 		}
 		defer gzr.Close()
-
-		tarReader := tar.NewReader(gzr)
-		extracted := false
+		tr := tar.NewReader(gzr)
 		for {
-			header, err := tarReader.Next()
+			header, err := tr.Next()
 			if errors.Is(err, io.EOF) {
-				break
+				return errors.New("archive did not contain 'cloudflared'")
 			}
 			if err != nil {
 				return err
 			}
 			if filepath.Base(header.Name) == "cloudflared" {
-				out, err := os.OpenFile(tempFile, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0755)
-				if err != nil {
-					return err
-				}
-				if _, err := io.Copy(out, tarReader); err != nil {
-					out.Close()
-					return err
-				}
-				out.Close()
-				extracted = true
 				break
 			}
 		}
-		if !extracted {
-			return errors.New("archive did not contain 'cloudflared'")
-		}
-	} else {
-		out, err := os.OpenFile(tempFile, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0755)
-		if err != nil {
-			return err
-		}
-		if _, err := io.Copy(out, resp.Body); err != nil {
-			out.Close()
-			return err
-		}
-		out.Close()
+		binary = tr
 	}
 
-	return os.Rename(tempFile, targetPath)
+	out, err := os.CreateTemp(filepath.Dir(targetPath), "cloudflared-*")
+	if err != nil {
+		return err
+	}
+	defer os.Remove(out.Name())
+	_, err = io.Copy(out, io.LimitReader(binary, maxDownloadSize))
+	if cerr := out.Close(); err == nil {
+		err = cerr
+	}
+	if err != nil {
+		return err
+	}
+	if err := os.Chmod(out.Name(), 0o755); err != nil {
+		return err
+	}
+	return os.Rename(out.Name(), targetPath)
 }
 
 // Start launches cloudflared and blocks until the public URL is routable or ctx expires.

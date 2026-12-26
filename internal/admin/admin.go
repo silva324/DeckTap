@@ -902,7 +902,7 @@ body {
 
   <div class="tunnel-info" id="tunnel-info">`)
 	if v.Mode == "lan" {
-		b.WriteString("Local Wi-Fi Mode · Direct IP: " + html.EscapeString(v.LANIP) + " · Zero Internet Required")
+		b.WriteString("Local Wi-Fi Mode · Direct IP: " + html.EscapeString(v.LANIP) + " · Use only on a network you trust")
 	} else if v.PublicHost != "" {
 		b.WriteString("Web App: decktap-app.volaro.ai · Host: " + html.EscapeString(v.PublicHost))
 	} else {
@@ -1004,7 +1004,7 @@ async function refreshStatus() {
     const tInfo = document.getElementById("tunnel-info");
     if (tInfo) {
       if (data.mode === "lan") {
-        tInfo.textContent = "Local Wi-Fi Mode · Direct IP: " + (data.lanIP || "Local IP") + " · Zero Internet Required";
+        tInfo.textContent = "Local Wi-Fi Mode · Direct IP: " + (data.lanIP || "Local IP") + " · Use only on a network you trust";
       } else if (data.publicHost) {
         tInfo.textContent = "Tunnel: " + data.publicHost;
       } else {

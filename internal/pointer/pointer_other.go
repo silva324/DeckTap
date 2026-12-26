@@ -2,6 +2,9 @@
 
 package pointer
 
+// Supported reports whether this build can draw the overlay.
+const Supported = false
+
 type stubController struct{}
 
 func newPlatform() Controller {

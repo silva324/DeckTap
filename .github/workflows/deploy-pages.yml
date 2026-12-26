@@ -1,12 +1,6 @@
 name: Deploy PWA to GitHub Pages
 
 on:
-  push:
-    branches:
-      - main
-    paths:
-      - 'internal/webui/static/**'
-      - '.github/workflows/deploy-pages.yml'
   release:
     types: [published, created]
   workflow_call:

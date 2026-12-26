@@ -11,6 +11,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/volaroai/DeckTap/internal/pointer"
 	"github.com/volaroai/DeckTap/internal/pptx"
 	"github.com/volaroai/DeckTap/internal/presenter"
 	"github.com/volaroai/DeckTap/internal/session"
@@ -231,6 +232,7 @@ func (s *Sync) stateLocked() map[string]any {
 		"error":        strings.TrimPrefix(s.lastErr, "!"),
 		"decks":        st.Decks,
 		"hostVersion":  s.version,
+		"pointer":      pointer.Supported,
 	}
 	if !s.showStarted.IsZero() {
 		m["showStartedAt"] = s.showStarted.UnixMilli()

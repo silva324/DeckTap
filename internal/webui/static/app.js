@@ -41,6 +41,7 @@
   let outQueue = Promise.resolve(), inQueue = Promise.resolve();
   let clockOffset = 0, wakeLock = null, toastTimer = null;
   let enteredPin = "";
+  let pinRejected = false; // the host answered AUTH_FAIL on the current socket
   const APP_VERSION = "0.8.0";
 
   function updateAppVersionLabels() {
@@ -229,6 +230,7 @@
     const targetHost = ss.get("server_host") || location.host;
     const targetProto = ss.get("server_proto") || (location.protocol === "https:" ? "https:" : "http:");
     const proto = targetProto === "https:" ? "wss" : "ws";
+    pinRejected = false;
     const sock = new WebSocket(`${proto}://${targetHost}/ws`);
     sock.binaryType = "arraybuffer";
     ws = sock;
@@ -242,7 +244,8 @@
       });
     };
     sock.onmessage = (ev) => { inQueue = inQueue.then(() => onFrame(ev.data)).catch((e) => console.warn(e)); };
-    sock.onclose = (ev) => { if (ws === sock) onClose(ev); };
+    // Queued behind the frames, so an AUTH_FAIL is handled before the close that follows it.
+    sock.onclose = (ev) => { inQueue = inQueue.then(() => { if (ws === sock) onClose(ev); }).catch((e) => console.warn(e)); };
   }
 
   async function onFrame(data) {
@@ -270,6 +273,7 @@
     ss.set("hseq", m.seq);
     switch (m.type) {
       case "AUTH_FAIL":
+        pinRejected = true;
         triggerPinError(m.error || "Invalid PIN code");
         break;
       case "STATE_UPDATE": state = m; render(); break;
@@ -286,10 +290,7 @@
   function onClose(ev) {
     authed = false; stopPing();
     const hadSession = !!ss.get("sid");
-    if (!hadSession && enteredPin.length === 4) {
-      triggerPinError("Incorrect PIN. Please check the 4-digit PIN on your computer screen.");
-      return;
-    }
+    if (pinRejected) return; // the PIN screen already says so
     const end = (title, text, clear, retry) => { terminal = true; if (clear) { ss.clear(); key = null; } message(title, text, retry); };
     switch (ev.code) {
       case 4000: return end("Opened Elsewhere", "This presentation was opened on another phone or tab.", false, true);
@@ -351,6 +352,8 @@
     if (terminal) return;
     if (!state) { show("screen-connecting"); return; }
     if (state.isPresenting) renderShow(); else renderReady();
+    // Hidden only when the host says it cannot draw them; older hosts send nothing.
+    document.querySelector(".pointer-tools").classList.toggle("hidden", state.pointer === false);
     updatePointerWatermark();
     updateAppVersionLabels();
   }
@@ -1304,6 +1307,13 @@
     }
   }
 
+  // Plain HTTP is only expected from DeckTap on the same network.
+  function isLocalHost(host) {
+    const h = String(host || "").replace(/:\d+$/, "");
+    return h === "localhost" || /^(127|10)\.\d+\.\d+\.\d+$/.test(h) || /^192\.168\.\d+\.\d+$/.test(h) ||
+      /^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(h) || /^169\.254\.\d+\.\d+$/.test(h) || h.endsWith(".local");
+  }
+
   async function handleScannedCode(rawValue) {
     if (!rawValue) return false;
     rawValue = rawValue.trim();
@@ -1331,6 +1341,7 @@
     if (!parsed) return false;
 
     if (location.protocol === "https:" && (targetProto === "http:" || (rawValue.startsWith("http://") && !rawValue.startsWith("https://")))) {
+      if (!isLocalHost(targetHost)) return false;
       // Direct LAN connection: navigate to local host to avoid browser Mixed Content blocking (HTTPS -> ws://)
       window.location.href = rawValue;
       return true;

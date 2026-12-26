@@ -5,7 +5,7 @@ description: Developer skill and architectural guide for AI coding agents develo
 
 # DeckTap Developer Skill
 
-This skill guides AI agents working on **DeckTap**, a Zero-Trust E2EE presentation remote, notes reader, and virtual laser pointer built with Go 1.23+ and vanilla modern JavaScript.
+This skill guides AI agents working on **DeckTap**, a End-to-End Encryption presentation remote, notes reader, and virtual laser pointer built with Go 1.26+ and vanilla modern JavaScript.
 
 ## 1. Quick Commands
 ```bash
