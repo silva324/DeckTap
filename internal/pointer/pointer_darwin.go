@@ -2,6 +2,9 @@
 
 package pointer
 
+// Supported reports whether this build can draw the overlay.
+const Supported = true
+
 /*
 #cgo CFLAGS: -x objective-c -fobjc-arc
 #cgo LDFLAGS: -framework Cocoa -framework CoreGraphics

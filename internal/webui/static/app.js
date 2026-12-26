@@ -351,6 +351,8 @@
     if (terminal) return;
     if (!state) { show("screen-connecting"); return; }
     if (state.isPresenting) renderShow(); else renderReady();
+    // Hidden only when the host says it cannot draw them; older hosts send nothing.
+    document.querySelector(".pointer-tools").classList.toggle("hidden", state.pointer === false);
     updatePointerWatermark();
     updateAppVersionLabels();
   }
