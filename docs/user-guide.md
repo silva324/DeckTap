@@ -38,6 +38,8 @@ Whether you are presenting on a small phone, a large tablet, or need larger text
 
 ## 3. 🎯 Virtual Laser Pointer & Dimming Spotlight
 
+> The on-screen pointer and spotlight work when DeckTap runs on **macOS**. On Windows and Linux the phone shows the controls, but nothing appears on the screen yet.
+
 DeckTap turns your phone screen into a trackpad controller for full-screen on-display overlays:
 
 * **Laser Pointer:** Tap **Laser** in the bottom bar to project a bright, high-visibility red laser dot directly onto the presentation screen.

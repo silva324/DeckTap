@@ -7,7 +7,7 @@
 
 ## 🌟 Current Baseline (Implemented Capabilities)
 
-- [x] **Zero-Trust End-to-End Encryption (`SPEC-SEC-001`):** AES-256-GCM encryption with ephemeral key transmission via URI `#fragment` (RFC 3986).
+- [x] **End-to-End Encryption (`SPEC-SEC-001`):** AES-256-GCM encryption with ephemeral key transmission via URI `#fragment` (RFC 3986).
 - [x] **Anti-Shoulder-Surfing PIN Verification:** 4-digit visual PIN shown exclusively on the presenter's screen with rate-limiting.
 - [x] **Zero-Config Cloudflare Tunnel & LAN Fallback:** Autonomous edge tunnel deployment with automatic fallback to local LAN IP.
 - [x] **Embedded Desktop In-App Window:** Native GUI window showing the pairing QR code, PIN, connection status, and active peers (no external browser required).

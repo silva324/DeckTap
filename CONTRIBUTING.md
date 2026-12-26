@@ -6,7 +6,7 @@ Thank you for your interest in contributing to **DeckTap**! We welcome contribut
 
 ## 1. Ground Rules & Guiding Principles
 
-1. **Zero-Trust Security Invariants:**
+1. **Security Invariants:**
    - All presentation content, speaker notes, and commands MUST remain encrypted with AES-256-GCM.
    - Master keys and pairing tokens MUST ONLY be transmitted via URI `#fragment`.
    - Never log secret keys, session tokens, or plaintext payloads.
@@ -47,7 +47,7 @@ docs(readme): add installation guide for Windows winget
 ## 3. Local Development Setup
 
 ### Prerequisites
-- **Go 1.23+**
+- **Go 1.26+**
 - **Git**
 - Microsoft PowerPoint (optional for live testing; the app includes a `-demo` controller)
 
