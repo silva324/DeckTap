@@ -5,7 +5,9 @@ package presenter
 import (
 	"context"
 	"errors"
+	"strconv"
 	"strings"
+	"time"
 
 	"github.com/silva324/DeckTap/internal/pptx"
 )
@@ -59,6 +61,27 @@ var (
 	ErrNoDeck      = errors.New("no presentation is open in PowerPoint")
 	ErrNotRunning  = errors.New("PowerPoint is not running")
 )
+
+// withDefaultTimeout applies d only when the caller set no deadline of its own.
+func withDefaultTimeout(ctx context.Context, d time.Duration) (context.Context, context.CancelFunc) {
+	if _, ok := ctx.Deadline(); ok {
+		return context.WithCancel(ctx)
+	}
+	return context.WithTimeout(ctx, d)
+}
+
+// markHidden sets Hidden on the slides listed in csv, a comma-separated list of indexes.
+func markHidden(slides []pptx.Slide, csv string) {
+	hidden := map[int]bool{}
+	for _, f := range strings.Split(csv, ",") {
+		if n, err := strconv.Atoi(strings.TrimSpace(f)); err == nil {
+			hidden[n] = true
+		}
+	}
+	for i := range slides {
+		slides[i].Hidden = hidden[slides[i].Index]
+	}
+}
 
 // CleanText normalises PowerPoint line endings (\r paragraphs, \v soft breaks)
 // and scrubs AppleScript missing value tokens.

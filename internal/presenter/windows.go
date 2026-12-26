@@ -29,6 +29,12 @@ var bridgeScript string
 // giving full fidelity: real slide position, animations, black screen, hidden slides
 // and decks opened from OneDrive/SharePoint.
 type Windows struct {
+	control bridge // status and navigation
+	loader  bridge // reading every slide, which can take a minute on a large deck
+}
+
+// bridge is one PowerShell process running bridge.ps1.
+type bridge struct {
 	mu     sync.Mutex
 	cmd    *exec.Cmd
 	stdin  io.WriteCloser
@@ -49,7 +55,7 @@ func encodedCommand(script string) string {
 	return base64.StdEncoding.EncodeToString(b)
 }
 
-func (w *Windows) startLocked() error {
+func (w *bridge) startLocked() error {
 	cmd := exec.Command("powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-STA",
 		"-ExecutionPolicy", "Bypass", "-EncodedCommand", encodedCommand(bridgeScript))
 	procutil.Hide(cmd)
@@ -78,7 +84,7 @@ func (w *Windows) startLocked() error {
 	return nil
 }
 
-func (w *Windows) killLocked() {
+func (w *bridge) killLocked() {
 	if w.cmd != nil && w.cmd.Process != nil {
 		w.cmd.Process.Kill()
 	}
@@ -93,6 +99,13 @@ type bridgeResp struct {
 }
 
 func (w *Windows) call(ctx context.Context, cmd string, n int) (json.RawMessage, error) {
+	if cmd == "slides" {
+		return w.loader.call(ctx, cmd, n)
+	}
+	return w.control.call(ctx, cmd, n)
+}
+
+func (w *bridge) call(ctx context.Context, cmd string, n int) (json.RawMessage, error) {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if w.cmd == nil {
@@ -212,6 +225,11 @@ func (w *Windows) SwitchDeck(ctx context.Context, name string, startShow bool) e
 }
 
 func (w *Windows) Close() {
+	w.control.close()
+	w.loader.close()
+}
+
+func (w *bridge) close() {
 	w.mu.Lock()
 	defer w.mu.Unlock()
 	if w.stdin != nil {

@@ -33,6 +33,12 @@ func (m *Mac) Close()       {}
 const fieldSep = "\x1f"
 const recordSep = "\x1e"
 
+// Deck list separators; unlike ";" and ":" they cannot appear in a file name.
+const (
+	deckSep      = "\x1c"
+	deckFieldSep = "\x1d"
+)
+
 func installed() bool {
 	for _, p := range []string{
 		"/Applications/Microsoft PowerPoint.app",
@@ -48,7 +54,7 @@ func installed() bool {
 // osascript runs an AppleScript read from stdin; args are passed to `on run argv`
 // (never interpolated into the source).
 func osascript(ctx context.Context, script string, args ...string) (string, error) {
-	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
+	ctx, cancel := withDefaultTimeout(ctx, 5*time.Second)
 	defer cancel()
 	cmd := exec.CommandContext(ctx, "/usr/bin/osascript", append([]string{"-"}, args...)...)
 	cmd.Stdin = strings.NewReader(script)
@@ -131,7 +137,7 @@ tell application "Microsoft PowerPoint"
 			set pr to presentation i
 			set dName to name of pr
 			set dTotal to count of slides of pr
-			set deckStr to deckStr & dName & ":" & dTotal & ";"
+			set deckStr to deckStr & dName & (character id 29) & dTotal & (character id 28)
 		end repeat
 	end try
 end tell
@@ -175,12 +181,12 @@ func (m *Mac) Status(ctx context.Context) (Status, error) {
 	}
 
 	if len(f) >= 8 && f[7] != "" {
-		for _, raw := range strings.Split(f[7], ";") {
+		for _, raw := range strings.Split(f[7], deckSep) {
 			raw = strings.TrimSpace(raw)
 			if raw == "" {
 				continue
 			}
-			parts := strings.SplitN(raw, ":", 2)
+			parts := strings.SplitN(raw, deckFieldSep, 2)
 			dTotal := 0
 			if len(parts) == 2 {
 				dTotal, _ = strconv.Atoi(parts[1])
@@ -295,8 +301,19 @@ tell application "Microsoft PowerPoint"
 		
 		set resultOutput to resultOutput & sIdx & fieldSeparator & slideTitle & fieldSeparator & noteText & recordSeparator
 	end repeat
-	return resultOutput
 end tell
+-- Hidden slides, through "run script" so a missing term only loses this feature.
+try
+	set hiddenList to run script "tell application \"Microsoft PowerPoint\"
+	set r to \"\"
+	repeat with i from 1 to count of slides of active presentation
+		if hidden of slide show transition of slide i of active presentation then set r to r & i & \",\"
+	end repeat
+	return r
+end tell"
+	set resultOutput to resultOutput & "hidden" & fieldSeparator & hiddenList & recordSeparator
+end try
+return resultOutput
 `
 
 func (m *Mac) AppSlides(ctx context.Context) ([]pptx.Slide, error) {
@@ -307,9 +324,15 @@ func (m *Mac) AppSlides(ctx context.Context) ([]pptx.Slide, error) {
 		return nil, err
 	}
 	var slides []pptx.Slide
+	var hidden string
+	defer func() { markHidden(slides, hidden) }()
 	for _, rec := range strings.Split(out, recordSep) {
 		parts := strings.Split(rec, fieldSep)
 		if len(parts) < 2 {
+			continue
+		}
+		if parts[0] == "hidden" {
+			hidden = parts[1]
 			continue
 		}
 		n, _ := strconv.Atoi(strings.TrimSpace(parts[0]))
