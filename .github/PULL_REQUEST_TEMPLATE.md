@@ -17,7 +17,7 @@
 - [ ] My commit messages follow the [Conventional Commits](https://www.conventionalcommits.org/) format required by `release-please`.
 - [ ] Code adheres to Go conventions (`gofmt -s`, `go vet`).
 - [ ] Tests added/updated and passing (`go test ./...`).
-- [ ] Zero-Trust security invariants preserved (E2EE AES-256-GCM, no plaintext leakage).
+- [ ] E2EE security invariants preserved (E2EE AES-256-GCM, no plaintext leakage).
 - [ ] No external JavaScript/npm build dependencies introduced.
 - [ ] Tested on at least one target platform:
   - [ ] macOS (AppleScript / Menu Bar)

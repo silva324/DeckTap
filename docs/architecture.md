@@ -10,7 +10,7 @@ This document outlines the architectural components, cryptographic invariants, a
 +-------------------------------------------------------------+
 |                      Mobile Device                          |
 |  - Vanilla ES6+ PWA (Embedded via go:embed)                 |
-|  - Web Crypto API (AES-256-GCM, PBKDF2 / SHA-256)          |
+|  - Web Crypto API (AES-256-GCM, with a JS fallback on LAN)  |
 |  - Native Touch & Gesture Engine (Pinch Zoom & Reticle)     |
 +-------------------------------------------------------------+
                                |
@@ -54,7 +54,7 @@ All slide notes, presentation titles, slide outlines, and remote commands are en
 ```json
 {
   "iv": "<12-byte IV base64url encoded>",
-  "data": "<ciphertext + 16-byte GCM authentication tag base64url encoded>"
+  "ct": "<ciphertext + 16-byte GCM authentication tag base64url encoded>"
 }
 ```
 
@@ -96,6 +96,9 @@ sequenceDiagram
 * Even if an unauthorized party photographs the pairing QR code from afar, they cannot connect without the **4-digit visual PIN** displayed on the presenter's laptop screen.
 * Verification on the Go host uses `crypto/subtle.ConstantTimeCompare` to prevent timing attacks.
 * The pairing token is rate-limited and locked after 5 failed PIN attempts, destroying the tunnel on repeated intrusion attempts.
+
+### 2.5 Limits of LAN Mode
+In `-mode local` the phone page is served over plain HTTP. Commands and notes are still encrypted, but someone able to intercept traffic on that network could alter the page itself and read the key. Use LAN mode only on a network you trust.
 
 ---
 
